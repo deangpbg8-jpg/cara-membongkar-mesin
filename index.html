@@ -9,14 +9,11 @@
 <style>
 :root {
   --navy: #101c32;
-  --navy2: #1b2b47;
   --orange: #ff8a24;
   --light: #f3f6fb;
-  --white: #ffffff;
   --text: #243047;
-  --muted: #718096;
+  --muted: #59677c;
   --green: #16865b;
-  --red: #d94343;
 }
 
 * {
@@ -48,6 +45,7 @@ header {
 .logo {
   font-size: 24px;
   font-weight: bold;
+  color: white;
 }
 
 .logo span {
@@ -90,6 +88,7 @@ nav a:hover {
   font-size: clamp(32px, 5vw, 50px);
   line-height: 1.2;
   margin-bottom: 18px;
+  color: white;
 }
 
 .hero h1 span {
@@ -104,7 +103,7 @@ nav a:hover {
 .btn {
   display: inline-block;
   background: var(--orange);
-  color: #172238;
+  color: #101c32 !important;
   padding: 12px 22px;
   border: none;
   border-radius: 7px;
@@ -144,6 +143,7 @@ section {
 
 .card {
   background: white;
+  color: var(--text);
   border-radius: 12px;
   padding: 23px;
   box-shadow: 0 4px 16px rgba(0,0,0,.06);
@@ -156,7 +156,7 @@ section {
 
 .card p {
   font-size: 14px;
-  color: var(--muted);
+  color: #46546a;
 }
 
 .number {
@@ -176,11 +176,12 @@ section {
 }
 
 .dark-section .section-title p {
-  color: #c4ccda;
+  color: #d6deeb;
 }
 
 form, .report-box {
   background: white;
+  color: var(--text);
   padding: 28px;
   border-radius: 12px;
   max-width: 850px;
@@ -201,6 +202,7 @@ form, .report-box {
 }
 
 .field label {
+  color: #18253b;
   font-weight: bold;
   margin-bottom: 7px;
   font-size: 14px;
@@ -209,10 +211,23 @@ form, .report-box {
 input, select, textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #d8deea;
+  border: 1px solid #aeb9c9;
   border-radius: 7px;
   font-size: 14px;
   font-family: inherit;
+  background: #ffffff;
+  color: #18253b;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #69778a;
+  opacity: 1;
+}
+
+select option {
+  background: white;
+  color: #18253b;
 }
 
 textarea {
@@ -243,7 +258,7 @@ textarea {
 
 .step-content {
   background: white;
-  color: var(--text);
+  color: #243047;
   padding: 17px;
   border-radius: 9px;
   flex: 1;
@@ -254,10 +269,15 @@ textarea {
   margin-bottom: 5px;
 }
 
+.step-content p {
+  color: #46546a;
+}
+
 .checklist {
   max-width: 850px;
   margin: auto;
   background: white;
+  color: #243047;
   padding: 25px;
   border-radius: 12px;
 }
@@ -268,11 +288,13 @@ textarea {
   gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid #edf0f5;
+  color: #243047;
 }
 
 .check-item input {
   width: 18px;
   margin-top: 5px;
+  accent-color: var(--green);
 }
 
 .progress {
@@ -300,7 +322,8 @@ textarea {
   margin-top: 25px;
 }
 
-.report-box h3 {
+.report-box h3,
+.report-box h4 {
   color: var(--navy);
   margin-bottom: 15px;
 }
@@ -308,32 +331,40 @@ textarea {
 .report-row {
   padding: 9px 0;
   border-bottom: 1px solid #e8edf5;
+  color: #243047;
 }
 
 .report-row strong {
   display: inline-block;
   min-width: 180px;
+  color: var(--navy);
 }
 
 .report-conclusion {
   margin-top: 18px;
-  background: #f2f6fb;
+  background: #eef3fa;
+  color: #243047;
   padding: 16px;
   border-radius: 8px;
 }
 
 .warning {
-  background: #fff4e8;
+  background: #fff1df;
   border-left: 5px solid var(--orange);
+  color: #533512;
   padding: 17px;
   border-radius: 7px;
   margin-top: 20px;
   font-size: 14px;
 }
 
+.warning strong {
+  color: #38240e;
+}
+
 footer {
   background: #091426;
-  color: #cbd3df;
+  color: #ffffff;
   text-align: center;
   padding: 25px;
   font-size: 13px;
@@ -366,9 +397,11 @@ footer {
 @media print {
   body {
     background: white;
+    color: black;
   }
 
-  header, footer, .hero, section:not(#output),
+  header, footer, .hero,
+  section:not(#output),
   .print-hide {
     display: none !important;
   }
@@ -381,6 +414,14 @@ footer {
   .report-box {
     display: block !important;
     box-shadow: none;
+    background: white;
+    color: black;
+  }
+
+  .report-row,
+  .report-row strong,
+  .report-conclusion {
+    color: black;
   }
 }
 </style>
@@ -395,6 +436,7 @@ footer {
     <a href="#input">Input</a>
     <a href="#proses">Proses</a>
     <a href="#checklist">Checklist</a>
+    <a href="#pemeriksaan">Pemeriksaan</a>
     <a href="#output">Output</a>
   </nav>
 </header>
@@ -412,7 +454,7 @@ footer {
   </div>
 </div>
 
-<!-- PENJELASAN APLIKASI -->
+<!-- TENTANG APLIKASI -->
 <section>
   <div class="section-title">
     <h2>Tentang MotoCare</h2>
@@ -497,7 +539,7 @@ footer {
     </div>
 
     <button type="submit" class="btn">Simpan Data Input</button>
-    <p id="inputStatus" style="margin-top:12px;color:green;font-weight:bold;"></p>
+    <p id="inputStatus" style="margin-top:12px;color:#16865b;font-weight:bold;"></p>
   </form>
 </section>
 
@@ -512,8 +554,7 @@ footer {
     <div class="step-number">1</div>
     <div class="step-content">
       <h3>Persiapan Alat dan Area Kerja</h3>
-      <p>Siapkan kunci pas, kunci ring, kunci sok, obeng, tang,
-      wadah baut, alat ukur, serta area kerja yang bersih dan aman.</p>
+      <p>Siapkan kunci pas, kunci ring, kunci sok, obeng, tang, wadah baut, dan alat ukur.</p>
     </div>
   </div>
 
@@ -521,9 +562,7 @@ footer {
     <div class="step-number">2</div>
     <div class="step-content">
       <h3>Persiapan Sepeda Motor</h3>
-      <p>Pastikan mesin dalam keadaan dingin, kendaraan stabil,
-      kontak dalam posisi mati, dan terminal negatif aki dilepas
-      sesuai prosedur servis.</p>
+      <p>Pastikan mesin dingin, kendaraan stabil, kontak mati, dan terminal negatif aki dilepas sesuai prosedur servis.</p>
     </div>
   </div>
 
@@ -531,8 +570,7 @@ footer {
     <div class="step-number">3</div>
     <div class="step-content">
       <h3>Menguras Oli Mesin</h3>
-      <p>Siapkan wadah penampung, kemudian keluarkan oli mesin
-      sesuai petunjuk pabrikan dan kelola limbah dengan benar.</p>
+      <p>Siapkan wadah penampung, kemudian keluarkan oli mesin sesuai petunjuk pabrikan.</p>
     </div>
   </div>
 
@@ -540,9 +578,7 @@ footer {
     <div class="step-number">4</div>
     <div class="step-content">
       <h3>Melepas Komponen Pendukung</h3>
-      <p>Lepaskan komponen yang menghalangi akses mesin,
-      seperti penutup, saluran, dan sambungan terkait sesuai
-      buku manual model kendaraan.</p>
+      <p>Lepaskan komponen yang menghalangi akses mesin sesuai buku manual model kendaraan.</p>
     </div>
   </div>
 
@@ -550,8 +586,7 @@ footer {
     <div class="step-number">5</div>
     <div class="step-content">
       <h3>Melepas Bagian Kepala Silinder</h3>
-      <p>Lakukan pembongkaran kepala silinder sesuai urutan
-      dan spesifikasi pabrikan. Simpan komponen secara teratur.</p>
+      <p>Lakukan pembongkaran kepala silinder sesuai urutan dan spesifikasi pabrikan.</p>
     </div>
   </div>
 
@@ -559,8 +594,7 @@ footer {
     <div class="step-number">6</div>
     <div class="step-content">
       <h3>Melepas Silinder dan Piston</h3>
-      <p>Periksa kondisi permukaan silinder, piston, dan ring piston.
-      Hindari penggunaan tenaga berlebihan yang dapat merusak komponen.</p>
+      <p>Periksa kondisi permukaan silinder, piston, dan ring piston. Hindari penggunaan tenaga berlebihan.</p>
     </div>
   </div>
 
@@ -568,8 +602,7 @@ footer {
     <div class="step-number">7</div>
     <div class="step-content">
       <h3>Pemeriksaan Komponen Mesin</h3>
-      <p>Periksa keausan, goresan, retakan, kebocoran,
-      serta ukuran komponen menggunakan alat ukur yang sesuai.</p>
+      <p>Periksa keausan, goresan, retakan, kebocoran, serta ukuran komponen menggunakan alat ukur yang sesuai.</p>
     </div>
   </div>
 
@@ -577,8 +610,7 @@ footer {
     <div class="step-number">8</div>
     <div class="step-content">
       <h3>Pembersihan dan Pengelompokan</h3>
-      <p>Bersihkan komponen dengan bahan yang sesuai,
-      kemudian kelompokkan dan beri label agar tidak tertukar.</p>
+      <p>Bersihkan komponen dengan bahan yang sesuai, kemudian kelompokkan dan beri label.</p>
     </div>
   </div>
 
@@ -586,17 +618,13 @@ footer {
     <div class="step-number">9</div>
     <div class="step-content">
       <h3>Pencatatan Hasil Pemeriksaan</h3>
-      <p>Catat kondisi setiap komponen sebagai dasar
-      perawatan, penggantian, atau pemeriksaan lanjutan.</p>
+      <p>Catat kondisi setiap komponen sebagai dasar perawatan, penggantian, atau pemeriksaan lanjutan.</p>
     </div>
   </div>
 
   <div class="warning">
-    <strong>Perhatian:</strong> Tahapan di atas merupakan panduan umum
-    pembelajaran, bukan prosedur servis universal. Urutan pembongkaran,
-    ukuran batas keausan, torsi pengencangan, dan metode kerja berbeda
-    menurut tipe mesin. Gunakan buku manual servis kendaraan dan
-    pendampingan mekanik berpengalaman.
+    <strong>Perhatian:</strong> Tahapan di atas merupakan panduan umum pembelajaran.
+    Gunakan buku manual servis sesuai tipe kendaraan dan pendampingan mekanik berpengalaman.
   </div>
 </section>
 
@@ -698,7 +726,7 @@ footer {
 
   <div class="report-box" id="reportBox">
     <h3>LAPORAN PEMERIKSAAN MESIN MOTOR</h3>
-    <p style="color:var(--muted);margin-bottom:15px;">MotoCare - Sistem Panduan Pembongkaran Mesin</p>
+    <p style="color:#59677c;margin-bottom:15px;">MotoCare - Sistem Panduan Pembongkaran Mesin</p>
 
     <div id="reportContent"></div>
 
@@ -706,7 +734,7 @@ footer {
 
     <div class="print-hide" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
       <button class="btn" onclick="window.print()">Cetak / Simpan PDF</button>
-      <button class="btn" style="background:var(--navy);color:white;" onclick="resetApp()">Reset Data</button>
+      <button class="btn" style="background:#101c32;color:white !important;" onclick="resetApp()">Reset Data</button>
     </div>
   </div>
 </section>
@@ -736,14 +764,8 @@ form.addEventListener("submit", function(e) {
 
   document.getElementById("inputStatus").textContent =
     "Data berhasil disimpan. Silakan lanjutkan proses pemeriksaan.";
-
-  document.getElementById("inputStatus").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
 });
 
-// CHECKLIST DAN PROGRESS
 const checkboxes = document.querySelectorAll("#checkItems input");
 
 checkboxes.forEach(box => {
@@ -760,7 +782,6 @@ function updateProgress() {
     percent + "% selesai (" + done + " dari " + total + " tahapan)";
 }
 
-// MENGHINDARI HTML INJECTION PADA LAPORAN
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -771,7 +792,6 @@ function escapeHTML(value) {
   })[char]);
 }
 
-// GENERATE OUTPUT
 function generateReport() {
   if (!motorData) {
     alert("Silakan isi dan simpan data sepeda motor terlebih dahulu.");
@@ -812,8 +832,7 @@ function generateReport() {
       ". Bandingkan hasil pengukuran dengan batas servis pada manual kendaraan.";
   } else {
     kesimpulan =
-      "Berdasarkan data yang dimasukkan, seluruh komponen yang dicatat berada dalam kondisi baik. " +
-      "Tetap lakukan pengukuran sesuai standar pabrikan untuk memastikan kelayakannya.";
+      "Berdasarkan data yang dimasukkan, seluruh komponen yang dicatat berada dalam kondisi baik. Tetap lakukan pengukuran sesuai standar pabrikan.";
   }
 
   const rows = `
@@ -839,13 +858,9 @@ function generateReport() {
     "<strong>Kesimpulan:</strong><br>" + escapeHTML(kesimpulan);
 
   document.getElementById("reportBox").style.display = "block";
-
-  document.getElementById("output").scrollIntoView({
-    behavior: "smooth"
-  });
+  document.getElementById("output").scrollIntoView({behavior:"smooth"});
 }
 
-// RESET APLIKASI
 function resetApp() {
   if (!confirm("Apakah Anda yakin ingin menghapus seluruh data yang diisi?")) {
     return;
@@ -860,10 +875,7 @@ function resetApp() {
   updateProgress();
 
   document.getElementById("reportBox").style.display = "none";
-
-  document.getElementById("home").scrollIntoView({
-    behavior: "smooth"
-  });
+  document.getElementById("home").scrollIntoView({behavior:"smooth"});
 }
 </script>
 
