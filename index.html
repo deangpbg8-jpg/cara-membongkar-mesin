@@ -4,18 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MotoCare - Panduan belajar membongkar mesin sepeda motor dengan benar, aman, dan terstruktur.">
-<title>MotoCare | Panduan Bongkar Mesin Motor</title>
+<title>MotoCare - Panduan Pembongkaran Mesin Motor</title>
 
 <style>
 :root {
-  --bg: #0b1120;
-  --panel: #151f32;
-  --panel2: #1c2940;
+  --navy: #101c32;
+  --navy2: #1b2b47;
   --orange: #ff8a24;
-  --white: #f5f7fb;
-  --muted: #a8b3c7;
-  --green: #36cf91;
+  --light: #f3f6fb;
+  --white: #ffffff;
+  --text: #243047;
+  --muted: #718096;
+  --green: #16865b;
+  --red: #d94343;
 }
 
 * {
@@ -27,102 +28,94 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--white);
-  line-height: 1.7;
+  background: var(--light);
+  color: var(--text);
+  line-height: 1.6;
 }
 
 header {
-  background: rgba(11,17,32,.95);
-  padding: 18px 7%;
+  background: var(--navy);
+  color: white;
+  padding: 16px 7%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   position: sticky;
   top: 0;
-  z-index: 100;
-  border-bottom: 1px solid #29354a;
+  z-index: 10;
 }
 
 .logo {
   font-size: 24px;
   font-weight: bold;
-  color: var(--orange);
 }
 
-.logo span { color: white; }
+.logo span {
+  color: var(--orange);
+}
 
 nav {
   display: flex;
-  gap: 22px;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 nav a {
+  color: white;
   text-decoration: none;
-  color: var(--white);
   font-size: 14px;
 }
 
-nav a:hover { color: var(--orange); }
-
-.menu-btn {
-  display: none;
-  color: white;
-  background: none;
-  border: 0;
-  font-size: 25px;
+nav a:hover {
+  color: var(--orange);
 }
 
 .hero {
-  min-height: 490px;
-  padding: 90px 8%;
+  min-height: 430px;
+  padding: 85px 8%;
   display: flex;
   align-items: center;
+  color: white;
   background:
-    linear-gradient(90deg, rgba(11,17,32,.98), rgba(11,17,32,.70)),
-    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1600")
+    linear-gradient(90deg, rgba(9,20,39,.96), rgba(9,20,39,.65)),
+    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1600&q=85")
     center/cover;
 }
 
-.hero-content { max-width: 680px; }
+.hero-content {
+  max-width: 650px;
+}
 
-.tag {
-  display: inline-block;
+.hero h1 {
+  font-size: clamp(32px, 5vw, 50px);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
   color: var(--orange);
-  background: #ff8a241c;
-  padding: 7px 15px;
-  border-radius: 20px;
-  font-size: 13px;
-  margin-bottom: 20px;
 }
-
-h1 {
-  font-size: clamp(35px, 5vw, 58px);
-  line-height: 1.15;
-  margin-bottom: 20px;
-}
-
-h1 span { color: var(--orange); }
 
 .hero p {
-  color: #c5cede;
-  margin-bottom: 28px;
-  max-width: 570px;
+  margin-bottom: 25px;
+  color: #e1e7f0;
 }
 
 .btn {
   display: inline-block;
-  padding: 13px 23px;
-  border-radius: 8px;
-  text-decoration: none;
   background: var(--orange);
-  color: #151515;
-  font-weight: bold;
+  color: #172238;
+  padding: 12px 22px;
   border: none;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
   cursor: pointer;
 }
 
-.btn:hover { background: #ffad60; }
+.btn:hover {
+  opacity: .88;
+}
 
 section {
   padding: 65px 8%;
@@ -130,165 +123,265 @@ section {
 
 .section-title {
   text-align: center;
-  margin-bottom: 38px;
+  margin-bottom: 35px;
 }
 
 .section-title h2 {
-  font-size: 32px;
-  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 29px;
 }
 
-.section-title p { color: var(--muted); }
+.section-title p {
+  color: var(--muted);
+  margin-top: 7px;
+}
 
-.cards {
+.card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
 
 .card {
-  background: var(--panel);
-  border: 1px solid #29354a;
-  border-radius: 13px;
-  padding: 24px;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--orange);
-}
-
-.card .icon {
-  font-size: 32px;
-  margin-bottom: 12px;
+  background: white;
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.06);
 }
 
 .card h3 {
-  margin-bottom: 9px;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.number {
   color: var(--orange);
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 8px;
 }
 
-.card p { color: var(--muted); font-size: 14px; }
-
-.warning {
-  background: #392719;
-  border-left: 5px solid var(--orange);
-  padding: 20px;
-  border-radius: 8px;
-  margin: 25px 0;
+.dark-section {
+  background: var(--navy);
+  color: white;
 }
 
-.steps {
+.dark-section .section-title h2 {
+  color: white;
+}
+
+.dark-section .section-title p {
+  color: #c4ccda;
+}
+
+form, .report-box {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
   max-width: 850px;
   margin: auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,.06);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-weight: bold;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8deea;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.full {
+  grid-column: 1 / -1;
 }
 
 .step {
   display: flex;
-  gap: 20px;
-  background: var(--panel);
-  padding: 23px;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  border: 1px solid #29354a;
+  gap: 17px;
+  margin-bottom: 20px;
+  align-items: flex-start;
 }
 
-.number {
-  min-width: 43px;
-  height: 43px;
+.step-number {
   background: var(--orange);
-  color: #151515;
+  color: var(--navy);
+  min-width: 38px;
+  height: 38px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  border-radius: 50%;
   font-weight: bold;
 }
 
-.step h3 { color: var(--orange); margin-bottom: 6px; }
-.step p { color: var(--muted); font-size: 14px; }
+.step-content {
+  background: white;
+  color: var(--text);
+  padding: 17px;
+  border-radius: 9px;
+  flex: 1;
+}
+
+.step-content h3 {
+  color: var(--navy);
+  margin-bottom: 5px;
+}
 
 .checklist {
-  max-width: 750px;
+  max-width: 850px;
   margin: auto;
-  background: var(--panel);
-  padding: 28px;
-  border-radius: 13px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
 }
 
 .check-item {
-  padding: 13px 0;
-  border-bottom: 1px solid #344056;
   display: flex;
+  align-items: flex-start;
   gap: 12px;
-  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0f5;
 }
 
 .check-item input {
   width: 18px;
-  height: 18px;
-  accent-color: var(--orange);
+  margin-top: 5px;
 }
 
 .progress {
-  background: #354158;
   height: 10px;
+  background: #e8edf5;
   border-radius: 10px;
-  margin: 18px 0;
+  margin: 15px 0;
   overflow: hidden;
 }
 
 .progress-bar {
-  background: var(--green);
-  height: 100%;
   width: 0%;
+  height: 100%;
+  background: var(--green);
   transition: .3s;
 }
 
 .progress-text {
-  color: var(--muted);
-  font-size: 13px;
+  font-weight: bold;
+  color: var(--green);
 }
 
-.tips {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
-  gap: 18px;
+.report-box {
+  display: none;
+  margin-top: 25px;
 }
 
-.tip {
-  background: var(--panel2);
-  padding: 20px;
-  border-radius: 10px;
+.report-box h3 {
+  color: var(--navy);
+  margin-bottom: 15px;
 }
 
-.tip strong { color: var(--green); }
+.report-row {
+  padding: 9px 0;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.report-row strong {
+  display: inline-block;
+  min-width: 180px;
+}
+
+.report-conclusion {
+  margin-top: 18px;
+  background: #f2f6fb;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.warning {
+  background: #fff4e8;
+  border-left: 5px solid var(--orange);
+  padding: 17px;
+  border-radius: 7px;
+  margin-top: 20px;
+  font-size: 14px;
+}
 
 footer {
-  background: #070c16;
+  background: #091426;
+  color: #cbd3df;
   text-align: center;
-  padding: 30px;
-  color: var(--muted);
+  padding: 25px;
   font-size: 13px;
 }
 
 @media(max-width:700px) {
-  header { padding: 15px 5%; }
-  .menu-btn { display: block; }
-  nav {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    width: 100%;
-    padding: 20px;
-    background: var(--panel);
+  header {
     flex-direction: column;
+    gap: 12px;
   }
-  nav.active { display: flex; }
-  .hero { padding: 70px 6%; }
-  section { padding: 50px 6%; }
-  .step { gap: 12px; }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  header, footer, .hero, section:not(#output),
+  .print-hide {
+    display: none !important;
+  }
+
+  #output {
+    display: block !important;
+    padding: 0;
+  }
+
+  .report-box {
+    display: block !important;
+    box-shadow: none;
+  }
 }
 </style>
 </head>
@@ -296,317 +389,482 @@ footer {
 <body>
 
 <header>
-  <div class="logo">MOTO<span>CARE.</span></div>
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
-  <nav id="nav">
-    <a href="#home" onclick="closeMenu()">Beranda</a>
-    <a href="#alat" onclick="closeMenu()">Alat</a>
-    <a href="#panduan" onclick="closeMenu()">Panduan</a>
-    <a href="#keselamatan" onclick="closeMenu()">K3</a>
-    <a href="#checklist" onclick="closeMenu()">Checklist</a>
+  <div class="logo">Moto<span>Care</span></div>
+  <nav>
+    <a href="#home">Beranda</a>
+    <a href="#input">Input</a>
+    <a href="#proses">Proses</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#output">Output</a>
   </nav>
 </header>
 
-<main>
-<section class="hero" id="home">
+<!-- BERANDA -->
+<div class="hero" id="home">
   <div class="hero-content">
-    <span class="tag">PANDUAN OTOMOTIF • EDUKASI</span>
-    <h1>Belajar Bongkar Mesin Motor dengan <span>Benar & Aman.</span></h1>
+    <h1>Panduan Aman <span>Pembongkaran Mesin Motor</span></h1>
     <p>
-      Pelajari tahapan pembongkaran mesin sepeda motor,
-      mulai dari persiapan alat, pemeriksaan komponen,
-      hingga penyimpanan bagian mesin.
+      MotoCare merupakan aplikasi panduan pembelajaran untuk membantu
+      pengguna memahami tahapan pembongkaran mesin sepeda motor,
+      pemeriksaan komponen, serta pencatatan hasil pekerjaan.
     </p>
-    <a href="#panduan" class="btn">Mulai Belajar →</a>
+    <a href="#input" class="btn">Mulai Pemeriksaan</a>
   </div>
-</section>
+</div>
 
-<section id="alat">
+<!-- PENJELASAN APLIKASI -->
+<section>
   <div class="section-title">
-    <h2>🔧 Persiapan Peralatan</h2>
-    <p>Alat yang diperlukan sebelum melakukan pembongkaran mesin.</p>
+    <h2>Tentang MotoCare</h2>
+    <p>Sistem informasi pembelajaran pembongkaran mesin sepeda motor.</p>
   </div>
 
-  <div class="cards">
+  <div class="card-grid">
     <div class="card">
-      <div class="icon">🔩</div>
-      <h3>Kunci Ring & Pas</h3>
-      <p>Digunakan untuk membuka dan memasang baut serta mur pada bagian mesin.</p>
+      <div class="number">01</div>
+      <h3>Input Data</h3>
+      <p>Memasukkan identitas sepeda motor dan informasi pekerjaan.</p>
     </div>
     <div class="card">
-      <div class="icon">🪛</div>
-      <h3>Obeng</h3>
-      <p>Digunakan untuk membuka sekrup pada komponen tertentu.</p>
+      <div class="number">02</div>
+      <h3>Proses</h3>
+      <p>Mengikuti panduan pembongkaran dan pemeriksaan komponen mesin.</p>
     </div>
     <div class="card">
-      <div class="icon">⚙️</div>
-      <h3>Kunci Sok</h3>
-      <p>Membantu membuka baut pada bagian mesin yang sulit dijangkau.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🔨</div>
-      <h3>Palu Karet</h3>
-      <p>Membantu melepaskan komponen tanpa memberikan benturan keras secara langsung.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🧰</div>
-      <h3>Wadah Komponen</h3>
-      <p>Untuk menyimpan baut, mur, dan komponen kecil agar tidak hilang.</p>
-    </div>
-    <div class="card">
-      <div class="icon">📏</div>
-      <h3>Kunci Torsi</h3>
-      <p>Digunakan ketika pemasangan kembali sesuai nilai torsi dari buku manual.</p>
+      <div class="number">03</div>
+      <h3>Output</h3>
+      <p>Menghasilkan laporan pemeriksaan berdasarkan data yang dimasukkan.</p>
     </div>
   </div>
 </section>
 
-<section id="panduan">
+<!-- INPUT -->
+<section id="input" class="dark-section">
   <div class="section-title">
-    <h2>⚙️ Langkah Membongkar Mesin</h2>
-    <p>Ikuti tahapan secara berurutan dan jangan terburu-buru.</p>
+    <h2>INPUT DATA SEPEDA MOTOR</h2>
+    <p>Lengkapi identitas kendaraan sebelum memulai proses pemeriksaan.</p>
+  </div>
+
+  <form id="motorForm">
+    <div class="form-grid">
+      <div class="field">
+        <label>Nama Pengguna / Mekanik</label>
+        <input type="text" id="nama" placeholder="Masukkan nama" required>
+      </div>
+
+      <div class="field">
+        <label>Merek Sepeda Motor</label>
+        <select id="merek" required>
+          <option value="">Pilih merek</option>
+          <option>Honda</option>
+          <option>Yamaha</option>
+          <option>Suzuki</option>
+          <option>Kawasaki</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Tipe / Model Motor</label>
+        <input type="text" id="model" placeholder="Contoh: Honda Supra X 125" required>
+      </div>
+
+      <div class="field">
+        <label>Tahun Produksi</label>
+        <input type="number" id="tahun" min="1950" max="2099" placeholder="Contoh: 2022" required>
+      </div>
+
+      <div class="field">
+        <label>Kapasitas Mesin (CC)</label>
+        <input type="number" id="cc" min="1" placeholder="Contoh: 125" required>
+      </div>
+
+      <div class="field">
+        <label>Jenis Pekerjaan</label>
+        <select id="pekerjaan" required>
+          <option value="">Pilih pekerjaan</option>
+          <option>Pembongkaran mesin</option>
+          <option>Pemeriksaan komponen</option>
+          <option>Perawatan mesin</option>
+          <option>Perbaikan mesin</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label>Keluhan / Tujuan Pemeriksaan</label>
+        <textarea id="keluhan" rows="3" placeholder="Tuliskan keluhan atau tujuan pemeriksaan..." required></textarea>
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Simpan Data Input</button>
+    <p id="inputStatus" style="margin-top:12px;color:green;font-weight:bold;"></p>
+  </form>
+</section>
+
+<!-- PROSES -->
+<section id="proses">
+  <div class="section-title">
+    <h2>PROSES PEMBONGKARAN MESIN</h2>
+    <p>Urutan umum proses pembongkaran mesin sepeda motor.</p>
+  </div>
+
+  <div class="step">
+    <div class="step-number">1</div>
+    <div class="step-content">
+      <h3>Persiapan Alat dan Area Kerja</h3>
+      <p>Siapkan kunci pas, kunci ring, kunci sok, obeng, tang,
+      wadah baut, alat ukur, serta area kerja yang bersih dan aman.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">2</div>
+    <div class="step-content">
+      <h3>Persiapan Sepeda Motor</h3>
+      <p>Pastikan mesin dalam keadaan dingin, kendaraan stabil,
+      kontak dalam posisi mati, dan terminal negatif aki dilepas
+      sesuai prosedur servis.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">3</div>
+    <div class="step-content">
+      <h3>Menguras Oli Mesin</h3>
+      <p>Siapkan wadah penampung, kemudian keluarkan oli mesin
+      sesuai petunjuk pabrikan dan kelola limbah dengan benar.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">4</div>
+    <div class="step-content">
+      <h3>Melepas Komponen Pendukung</h3>
+      <p>Lepaskan komponen yang menghalangi akses mesin,
+      seperti penutup, saluran, dan sambungan terkait sesuai
+      buku manual model kendaraan.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">5</div>
+    <div class="step-content">
+      <h3>Melepas Bagian Kepala Silinder</h3>
+      <p>Lakukan pembongkaran kepala silinder sesuai urutan
+      dan spesifikasi pabrikan. Simpan komponen secara teratur.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">6</div>
+    <div class="step-content">
+      <h3>Melepas Silinder dan Piston</h3>
+      <p>Periksa kondisi permukaan silinder, piston, dan ring piston.
+      Hindari penggunaan tenaga berlebihan yang dapat merusak komponen.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">7</div>
+    <div class="step-content">
+      <h3>Pemeriksaan Komponen Mesin</h3>
+      <p>Periksa keausan, goresan, retakan, kebocoran,
+      serta ukuran komponen menggunakan alat ukur yang sesuai.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">8</div>
+    <div class="step-content">
+      <h3>Pembersihan dan Pengelompokan</h3>
+      <p>Bersihkan komponen dengan bahan yang sesuai,
+      kemudian kelompokkan dan beri label agar tidak tertukar.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-number">9</div>
+    <div class="step-content">
+      <h3>Pencatatan Hasil Pemeriksaan</h3>
+      <p>Catat kondisi setiap komponen sebagai dasar
+      perawatan, penggantian, atau pemeriksaan lanjutan.</p>
+    </div>
   </div>
 
   <div class="warning">
-    <strong>⚠️ Perhatian:</strong>
-    Panduan ini merupakan pengenalan umum untuk mesin motor 4-tak.
-    Susunan komponen dan prosedur dapat berbeda sesuai merek dan tipe motor.
-    Gunakan buku manual servis sebelum melakukan pembongkaran.
-    Untuk pemula, lakukan praktik dengan pendampingan mekanik berpengalaman.
-  </div>
-
-  <div class="steps">
-    <div class="step">
-      <div class="number">01</div>
-      <div>
-        <h3>Persiapan Awal</h3>
-        <p>Parkirkan motor di tempat datar, pastikan mesin dingin,
-        matikan kontak, lepaskan terminal negatif aki, dan siapkan
-        area kerja yang bersih serta memiliki penerangan cukup.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="number">02</div>
-      <div>
-        <h3>Kuras Oli Mesin</h3>
-        <p>Siapkan wadah penampung, kemudian keluarkan oli melalui
-        baut pembuangan sesuai petunjuk manual. Pastikan oli tidak
-        mengenai kulit atau lingkungan sekitar.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="number">03</div>
-      <div>
-        <h3>Lepaskan Komponen Luar</h3>
-        <p>Lepaskan bagian yang menghalangi akses mesin, seperti
-        bodi tertentu, tangki, saluran udara, knalpot, dan komponen
-        pendukung sesuai konstruksi motor. Tandai konektor dan selang.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="number">04</div>
-      <div>
-        <h3>Lepaskan Penutup Mesin</h3>
-        <p>Buka penutup mesin sesuai urutan dalam buku manual.
-        Simpan baut berdasarkan posisi dan panjangnya. Jangan
-        mencongkel permukaan sambungan dengan benda tajam.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="number">05</div>
-      <div>
-        <h3>Pemeriksaan Mekanisme Katup</h3>
-        <p>Pelajari posisi tanda timing, mekanisme camshaft,
-        rantai keteng, dan katup. Dokumentasikan posisi awal
-        sebelum melepas komponen. Ikuti prosedur khusus tipe mesin.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="number">06</div>
-      <div>
-        <h3>Pelepasan Kepala Silinder</h3>
-        <p>Setelah komponen terkait dilepas sesuai manual, kendurkan
-        baut kepala silinder secara bertahap dan berurutan.
-        Angkat komponen dengan hati-hati tanpa merusak bidang sambungan.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="number">07</div>
-      <div>
-        <h3>Pelepasan Silinder dan Piston</h3>
-        <p>Lepaskan blok silinder sesuai prosedur. Lindungi lubang
-        crankcase agar klip piston tidak jatuh ke dalam mesin.
-        Lepaskan piston menggunakan alat dan teknik yang sesuai.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="number">08</div>
-      <div>
-        <h3>Pemeriksaan Komponen Internal</h3>
-        <p>Periksa kondisi piston, ring piston, silinder, katup,
-        bantalan, dan komponen lainnya. Catat keausan, goresan,
-        kerusakan, serta hasil pengukuran sesuai standar servis.</p>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="number">09</div>
-      <div>
-        <h3>Penyimpanan Komponen</h3>
-        <p>Bersihkan komponen menggunakan bahan pembersih yang sesuai.
-        Kelompokkan berdasarkan bagian mesin, beri label,
-        dan simpan di tempat yang bersih agar tidak tertukar.</p>
-      </div>
-    </div>
+    <strong>Perhatian:</strong> Tahapan di atas merupakan panduan umum
+    pembelajaran, bukan prosedur servis universal. Urutan pembongkaran,
+    ukuran batas keausan, torsi pengencangan, dan metode kerja berbeda
+    menurut tipe mesin. Gunakan buku manual servis kendaraan dan
+    pendampingan mekanik berpengalaman.
   </div>
 </section>
 
-<section id="keselamatan">
+<!-- CHECKLIST -->
+<section id="checklist" class="dark-section">
   <div class="section-title">
-    <h2>🦺 Keselamatan Kerja (K3)</h2>
-    <p>Keselamatan harus menjadi prioritas selama proses pembongkaran.</p>
-  </div>
-
-  <div class="tips">
-    <div class="tip">
-      <strong>01. Gunakan APD</strong>
-      <p>Gunakan sarung tangan mekanik, sepatu keselamatan,
-      dan kacamata pelindung.</p>
-    </div>
-    <div class="tip">
-      <strong>02. Pastikan Mesin Dingin</strong>
-      <p>Jangan membongkar mesin ketika masih panas untuk
-      menghindari luka bakar.</p>
-    </div>
-    <div class="tip">
-      <strong>03. Jaga Kebersihan</strong>
-      <p>Hindari debu dan kotoran masuk ke bagian dalam mesin.</p>
-    </div>
-    <div class="tip">
-      <strong>04. Gunakan Alat yang Tepat</strong>
-      <p>Jangan memaksakan baut yang sulit dibuka karena
-      dapat merusak ulir dan komponen.</p>
-    </div>
-    <div class="tip">
-      <strong>05. Hindari Api</strong>
-      <p>Jauhkan bensin dan cairan mudah terbakar dari
-      sumber api maupun percikan listrik.</p>
-    </div>
-    <div class="tip">
-      <strong>06. Ikuti Buku Manual</strong>
-      <p>Gunakan spesifikasi pabrikan sebagai acuan
-      pembongkaran dan pemasangan.</p>
-    </div>
-  </div>
-</section>
-
-<section id="checklist">
-  <div class="section-title">
-    <h2>📋 Checklist Pembongkaran</h2>
-    <p>Tandai setiap persiapan yang sudah dilakukan.</p>
+    <h2>CHECKLIST PEKERJAAN</h2>
+    <p>Tandai tahapan yang telah dilakukan.</p>
   </div>
 
   <div class="checklist">
-    <h3>Persiapan dan pemeriksaan</h3>
+    <div class="progress-text" id="progressText">0% selesai</div>
     <div class="progress">
       <div class="progress-bar" id="progressBar"></div>
     </div>
-    <p class="progress-text" id="progressText">0 dari 9 selesai</p>
 
     <div id="checkItems">
-      <label class="check-item"><input type="checkbox"> Area kerja sudah bersih.</label>
-      <label class="check-item"><input type="checkbox"> Mesin sudah dalam kondisi dingin.</label>
-      <label class="check-item"><input type="checkbox"> Terminal negatif aki dilepas.</label>
-      <label class="check-item"><input type="checkbox"> Peralatan sudah disiapkan.</label>
-      <label class="check-item"><input type="checkbox"> Oli mesin sudah dikuras.</label>
-      <label class="check-item"><input type="checkbox"> Komponen luar sudah didokumentasikan.</label>
-      <label class="check-item"><input type="checkbox"> Posisi timing sudah dicatat.</label>
-      <label class="check-item"><input type="checkbox"> Komponen sudah diberi label.</label>
-      <label class="check-item"><input type="checkbox"> Pemeriksaan komponen sudah dicatat.</label>
+      <label class="check-item"><input type="checkbox"> Persiapan alat dan area kerja</label>
+      <label class="check-item"><input type="checkbox"> Memastikan mesin dingin dan kendaraan stabil</label>
+      <label class="check-item"><input type="checkbox"> Memutus sumber listrik sesuai manual</label>
+      <label class="check-item"><input type="checkbox"> Menguras oli mesin dengan aman</label>
+      <label class="check-item"><input type="checkbox"> Melepas komponen pendukung</label>
+      <label class="check-item"><input type="checkbox"> Memeriksa kepala silinder</label>
+      <label class="check-item"><input type="checkbox"> Memeriksa piston dan silinder</label>
+      <label class="check-item"><input type="checkbox"> Membersihkan dan mengelompokkan komponen</label>
+      <label class="check-item"><input type="checkbox"> Mencatat hasil pemeriksaan</label>
     </div>
-    <br>
-    <button class="btn" onclick="resetChecklist()">Reset Checklist</button>
   </div>
 </section>
 
-<section>
+<!-- PEMERIKSAAN -->
+<section id="pemeriksaan">
   <div class="section-title">
-    <h2>💡 Tips Penting</h2>
-    <p>Hal yang perlu diperhatikan agar pembongkaran berjalan baik.</p>
+    <h2>PEMERIKSAAN KONDISI KOMPONEN</h2>
+    <p>Masukkan hasil pengamatan komponen mesin.</p>
   </div>
 
-  <div class="tips">
-    <div class="tip">
-      <strong>Dokumentasikan Setiap Tahapan</strong>
-      <p>Ambil foto sebelum melepas komponen untuk mempermudah
-      proses pemasangan kembali.</p>
+  <form id="inspectionForm">
+    <div class="form-grid">
+      <div class="field">
+        <label>Kondisi Piston</label>
+        <select id="piston">
+          <option>Belum diperiksa</option>
+          <option>Baik</option>
+          <option>Aus</option>
+          <option>Tergores</option>
+          <option>Rusak</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Kondisi Ring Piston</label>
+        <select id="ring">
+          <option>Belum diperiksa</option>
+          <option>Baik</option>
+          <option>Aus</option>
+          <option>Rusak</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Kondisi Silinder</label>
+        <select id="silinder">
+          <option>Belum diperiksa</option>
+          <option>Baik</option>
+          <option>Tergores</option>
+          <option>Aus</option>
+          <option>Rusak</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Kondisi Katup / Klep</label>
+        <select id="katup">
+          <option>Belum diperiksa</option>
+          <option>Baik</option>
+          <option>Bocor</option>
+          <option>Aus</option>
+          <option>Rusak</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label>Catatan Tambahan</label>
+        <textarea id="catatan" rows="4" placeholder="Tuliskan hasil pengamatan tambahan..."></textarea>
+      </div>
     </div>
-    <div class="tip">
-      <strong>Jangan Mencampur Baut</strong>
-      <p>Kelompokkan baut sesuai lokasi dan ukuran masing-masing.</p>
-    </div>
-    <div class="tip">
-      <strong>Jangan Memaksa Komponen</strong>
-      <p>Jika komponen sulit dilepas, periksa kembali pengunci
-      dan prosedur pada buku manual.</p>
-    </div>
-    <div class="tip">
-      <strong>Periksa Sebelum Memasang</strong>
-      <p>Gunakan gasket, seal, dan komponen pengganti sesuai
-      rekomendasi pabrikan.</p>
+
+    <button type="button" class="btn" onclick="generateReport()">Buat Laporan Pemeriksaan</button>
+  </form>
+</section>
+
+<!-- OUTPUT -->
+<section id="output">
+  <div class="section-title">
+    <h2>OUTPUT / HASIL PEMERIKSAAN</h2>
+    <p>Laporan otomatis berdasarkan data input dan pemeriksaan.</p>
+  </div>
+
+  <div class="report-box" id="reportBox">
+    <h3>LAPORAN PEMERIKSAAN MESIN MOTOR</h3>
+    <p style="color:var(--muted);margin-bottom:15px;">MotoCare - Sistem Panduan Pembongkaran Mesin</p>
+
+    <div id="reportContent"></div>
+
+    <div class="report-conclusion" id="conclusion"></div>
+
+    <div class="print-hide" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn" onclick="window.print()">Cetak / Simpan PDF</button>
+      <button class="btn" style="background:var(--navy);color:white;" onclick="resetApp()">Reset Data</button>
     </div>
   </div>
 </section>
-</main>
 
 <footer>
-  <h3>MOTOCARE.</h3>
-  <p>Belajar Otomotif dengan Benar, Aman, dan Terarah.</p>
-  <p>© 2026 MotoCare | Aplikasi Edukasi Otomotif</p>
+  <p>© 2026 MotoCare | Aplikasi Pembelajaran Pembongkaran Mesin Sepeda Motor</p>
+  <p>Gunakan buku manual servis dan utamakan keselamatan kerja.</p>
 </footer>
 
 <script>
-function toggleMenu() {
-  document.getElementById("nav").classList.toggle("active");
-}
+let motorData = null;
 
-function closeMenu() {
-  document.getElementById("nav").classList.remove("active");
-}
+const form = document.getElementById("motorForm");
 
-const checks = document.querySelectorAll(
-  '#checkItems input[type="checkbox"]'
-);
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
 
-function updateProgress() {
-  const done = [...checks].filter(item => item.checked).length;
-  const total = checks.length;
-  const percent = total ? (done / total) * 100 : 0;
+  motorData = {
+    nama: document.getElementById("nama").value.trim(),
+    merek: document.getElementById("merek").value,
+    model: document.getElementById("model").value.trim(),
+    tahun: document.getElementById("tahun").value,
+    cc: document.getElementById("cc").value,
+    pekerjaan: document.getElementById("pekerjaan").value,
+    keluhan: document.getElementById("keluhan").value.trim()
+  };
 
-  document.getElementById("progressBar").style.width =
-    percent + "%";
+  document.getElementById("inputStatus").textContent =
+    "Data berhasil disimpan. Silakan lanjutkan proses pemeriksaan.";
 
-  document.getElementById("progressText").textContent =
-    `${done} dari ${total} selesai`;
-}
-
-checks.forEach(item => {
-  item.addEventListener("change", updateProgress);
+  document.getElementById("inputStatus").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 });
 
-function resetChecklist() {
-  checks.forEach(item => item.checked = false);
-  updateProgress();
+// CHECKLIST DAN PROGRESS
+const checkboxes = document.querySelectorAll("#checkItems input");
+
+checkboxes.forEach(box => {
+  box.addEventListener("change", updateProgress);
+});
+
+function updateProgress() {
+  const total = checkboxes.length;
+  const done = [...checkboxes].filter(box => box.checked).length;
+  const percent = Math.round(done / total * 100);
+
+  document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    percent + "% selesai (" + done + " dari " + total + " tahapan)";
 }
 
-updateProgress();
+// MENGHINDARI HTML INJECTION PADA LAPORAN
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+// GENERATE OUTPUT
+function generateReport() {
+  if (!motorData) {
+    alert("Silakan isi dan simpan data sepeda motor terlebih dahulu.");
+    document.getElementById("input").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+
+  const piston = document.getElementById("piston").value;
+  const ring = document.getElementById("ring").value;
+  const silinder = document.getElementById("silinder").value;
+  const katup = document.getElementById("katup").value;
+  const catatan = document.getElementById("catatan").value || "-";
+
+  const total = checkboxes.length;
+  const done = [...checkboxes].filter(box => box.checked).length;
+  const percent = Math.round(done / total * 100);
+
+  const komponen = [
+    ["Piston", piston],
+    ["Ring piston", ring],
+    ["Silinder", silinder],
+    ["Katup / klep", katup]
+  ];
+
+  const bermasalah = komponen.filter(item =>
+    ["Aus", "Tergores", "Rusak", "Bocor"].includes(item[1])
+  );
+
+  let kesimpulan = "";
+
+  if (komponen.some(item => item[1] === "Belum diperiksa")) {
+    kesimpulan =
+      "Beberapa komponen belum diperiksa. Lengkapi pemeriksaan sebelum menentukan tindakan perbaikan.";
+  } else if (bermasalah.length > 0) {
+    kesimpulan =
+      "Ditemukan komponen yang memerlukan pemeriksaan lanjutan: " +
+      bermasalah.map(item => item[0]).join(", ") +
+      ". Bandingkan hasil pengukuran dengan batas servis pada manual kendaraan.";
+  } else {
+    kesimpulan =
+      "Berdasarkan data yang dimasukkan, seluruh komponen yang dicatat berada dalam kondisi baik. " +
+      "Tetap lakukan pengukuran sesuai standar pabrikan untuk memastikan kelayakannya.";
+  }
+
+  const rows = `
+    <div class="report-row"><strong>Nama Pengguna:</strong> ${escapeHTML(motorData.nama)}</div>
+    <div class="report-row"><strong>Merek Motor:</strong> ${escapeHTML(motorData.merek)}</div>
+    <div class="report-row"><strong>Model Motor:</strong> ${escapeHTML(motorData.model)}</div>
+    <div class="report-row"><strong>Tahun Produksi:</strong> ${escapeHTML(motorData.tahun)}</div>
+    <div class="report-row"><strong>Kapasitas Mesin:</strong> ${escapeHTML(motorData.cc)} CC</div>
+    <div class="report-row"><strong>Jenis Pekerjaan:</strong> ${escapeHTML(motorData.pekerjaan)}</div>
+    <div class="report-row"><strong>Keluhan / Tujuan:</strong> ${escapeHTML(motorData.keluhan)}</div>
+    <hr style="margin:18px 0;border:0;border-top:1px solid #ddd">
+    <h4>Hasil Pemeriksaan Komponen</h4>
+    ${komponen.map(item =>
+      `<div class="report-row"><strong>${item[0]}:</strong> ${escapeHTML(item[1])}</div>`
+    ).join("")}
+    <div class="report-row"><strong>Progress Checklist:</strong> ${percent}% (${done}/${total})</div>
+    <div class="report-row"><strong>Catatan:</strong> ${escapeHTML(catatan)}</div>
+    <div class="report-row"><strong>Tanggal Laporan:</strong> ${new Date().toLocaleDateString("id-ID")}</div>
+  `;
+
+  document.getElementById("reportContent").innerHTML = rows;
+  document.getElementById("conclusion").innerHTML =
+    "<strong>Kesimpulan:</strong><br>" + escapeHTML(kesimpulan);
+
+  document.getElementById("reportBox").style.display = "block";
+
+  document.getElementById("output").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// RESET APLIKASI
+function resetApp() {
+  if (!confirm("Apakah Anda yakin ingin menghapus seluruh data yang diisi?")) {
+    return;
+  }
+
+  motorData = null;
+  form.reset();
+  document.getElementById("inspectionForm").reset();
+  document.getElementById("inputStatus").textContent = "";
+
+  checkboxes.forEach(box => box.checked = false);
+  updateProgress();
+
+  document.getElementById("reportBox").style.display = "none";
+
+  document.getElementById("home").scrollIntoView({
+    behavior: "smooth"
+  });
+}
 </script>
 
 </body>
